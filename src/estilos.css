@@ -32,3 +32,14 @@ h2{font-size:30px;letter-spacing:.02em}
 .contacto h2{font-size:52px;line-height:.95;margin:0}.contacto p{color:#bbb}
 .datos{display:grid;gap:14px;align-content:center}.datos a,.datos span{border:1px solid #333;padding:13px 16px}
 @media(max-width:800px){.dos,.contacto{grid-template-columns:1fr}.cifras{position:absolute;right:0;top:30%;display:flex;flex-direction:column;gap:26px;z-index:2}.foto{position:absolute;right:13%;bottom:0;height:100%;width:auto;z-index:1;filter:drop-shadow(0 0 45px rgba(225,6,0,.35))}.hero-texto{padding-top:110px}}
+.ficha{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-top:26px}
+.ficha div{border:1px solid #2a2a2a;border-radius:16px;padding:20px;background:#101010}
+.ficha strong{color:#e10600;display:block;margin-bottom:8px;letter-spacing:.08em;font-size:13px}
+.demo{display:block;border:1px solid #e10600;border-radius:20px;padding:34px;background:linear-gradient(120deg,#1a0303,#0d0d0d);color:#fff;text-decoration:none;margin-top:26px}
+.demo h3{font-size:34px;margin:8px 0}.demo span{color:#e10600;font-weight:800;letter-spacing:.1em;font-size:13px}
+.categorias{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:26px}
+.cat{border:1px solid #2a2a2a;border-radius:16px;padding:22px;background:#101010}
+.cat h3{color:#e10600;margin:0 0 6px}.cat p{color:#bbb}
+.cat li{margin:10px 0}.cat b{color:#fff}
+.logros{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:26px}
+.logro{border-left:3px solid #e10600;padding:6px 0 6px 18px}
