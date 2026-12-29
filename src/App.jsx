@@ -1,3 +1,8 @@
+import { useEffect } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Lenis from "lenis";
+gsap.registerPlugin(ScrollTrigger);
 
 const proyectos = [
   { n: "01", nombre: "GYMSAAS", tipo: "SaaS full-stack para gimnasios", texto: "Miembros, membresías, inventario, ventas, caja y dashboard. React, Node.js y PostgreSQL, desplegado en Vercel y Render.", link: "https://github.com/brucristian/GymSaas" },
@@ -8,6 +13,27 @@ const proyectos = [
 const skills = ["Java","JavaScript","React","Node.js","Python","Kotlin","C++","PostgreSQL","HTML / CSS","Git & GitHub","Power BI","Excel"];
 const proceso = [["01","DESCUBRIR","Entender el problema real antes de escribir código."],["02","DISEÑAR","Pensar la estructura: datos, pantallas y flujo."],["03","DESARROLLAR","Construir por partes, probando cada pieza."],["04","DESPLEGAR","Publicar, medir y mejorar con usuarios reales."]];
 export default function App(){
+ useEffect(()=>{
+  const lenis=new Lenis({duration:1.15,smoothWheel:true});
+  lenis.on("scroll",ScrollTrigger.update);
+  const tick=(t)=>lenis.raf(t*1000);
+  gsap.ticker.add(tick); gsap.ticker.lagSmoothing(0);
+  const ctx=gsap.context(()=>{
+   gsap.from(".fondo",{yPercent:35,opacity:0,duration:1.1,ease:"power3.out"});
+   gsap.from(".foto",{y:90,opacity:0,scale:.96,duration:1.2,delay:.15,ease:"power3.out"});
+   gsap.from(".hero-texto > *",{y:44,opacity:0,stagger:.1,duration:.9,delay:.3,ease:"power3.out"});
+   gsap.from(".cifras > div",{x:44,opacity:0,stagger:.12,duration:.8,delay:.55,ease:"power3.out"});
+   gsap.to(".fondo",{xPercent:-4,scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:1}});
+   gsap.to(".foto",{y:60,scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:1}});
+   gsap.utils.toArray(".seccion,.contacto").forEach(el=>{
+     gsap.from(el,{y:70,opacity:0,duration:1,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 82%"}});
+   });
+   gsap.utils.toArray(".tarjeta").forEach((el,i)=>{
+     gsap.from(el,{y:56,opacity:0,duration:.8,delay:i*.08,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 88%"}});
+   });
+  });
+  return ()=>{ctx.revert();gsap.ticker.remove(tick);lenis.destroy();};
+ },[]);
  return (<div className="pagina">
   <header className="barra"><span>DESARROLLADOR DE SOFTWARE<br/>ESTUDIANTE DE INGENIERÍA DE SISTEMAS</span><span className="disp">DISPONIBLE PARA PRÁCTICAS Y PROYECTOS ✦</span></header>
   <section className="hero"><div className="fondo">PORTAFOLIO</div>
@@ -32,7 +58,7 @@ export default function App(){
   <footer className="contacto"><div><h2>TRABAJEMOS<br/>JUNTOS ✦</h2><p>Busco prácticas y proyectos donde combine tecnología y servicio al cliente.</p></div>
    <div className="datos"><a href="mailto:cristianbruc11@gmail.com">✉ cristianbruc11@gmail.com</a>
    <a href="https://github.com/brucristian" target="_blank" rel="noreferrer">⌘ github.com/brucristian</a>
-   <a href="https://www.linkedin.com/in/cristian-alejandro-bru-cano-81ab66443/" target="_blank" rel="noreferrer">in LinkedIn</a>
+   <a href="https://www.linkedin.com/in/cristian-bru-cano/" target="_blank" rel="noreferrer">in LinkedIn</a>
    <span>☎ 300 665 4438</span><span>⌖ Cartagena de Indias, Colombia</span></div></footer>
  </div>);
 }
